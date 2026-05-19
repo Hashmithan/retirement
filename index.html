@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Sugumar — 38 Years of Teaching Legacy</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #faf7f2;
+      --warm: #f3ece0;
+      --gold: #c49a3c;
+      --gold-lt: #e8c96b;
+      --brown: #7a5c38;
+      --text: #3a2e22;
+      --muted: #8a7a68;
+      --white: #ffffff;
+      --green: #6b8c6b;
+      --green-lt: #d4e4d4;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 60px;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(196, 154, 60, 0.2);
+      transition: box-shadow .3s;
+    }
+
+    nav.scrolled {
+      box-shadow: 0 2px 20px rgba(122, 92, 56, 0.12);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--brown);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      transition: color .25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      height: 100vh;
+      min-height: 100vh;
+      max-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      overflow: hidden;
+      background: var(--cream);
+    }
+
+    .hero-photo {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .hero-photo img {
+      height: 85%;
+      width: 90%;
+      object-fit: contain;
+      object-position: right bottom;
+    }
+
+    /* Shadow effect overlay on the image area */
+    .hero-overlay {
+      display: block;
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.35) 0%, transparent 60%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      padding: 90px 60px 20px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-lt);
+      color: var(--green);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    .hero-badge span {
+      font-size: 1rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .hero-title em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--brown);
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 460px;
+      margin-bottom: 20px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      margin-bottom: 24px;
+    }
+
+    .stat-item {
+      text-align: left;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .hero-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: #fff;
+      padding: 14px 30px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 100px 60px;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3vw, 2.8rem);
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(to right, var(--gold), var(--gold-lt));
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+
+    .about-img-wrap img {
+      width: 100%;
+      border-radius: 12px;
+      border: 2px solid rgba(196, 154, 60, 0.7);
+      box-shadow: 0 0 30px rgba(196, 154, 60, 0.4), 0 20px 60px rgba(122, 92, 56, 0.18);
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-img-wrap::before {
+      content: '';
+      position: absolute;
+      top: -18px;
+      left: -18px;
+      width: 100%;
+      height: 100%;
+      border: 2px solid rgba(196, 154, 60, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(196, 154, 60, 0.15);
+      z-index: 0;
+    }
+
+    .about-quote {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      z-index: 2;
+      background: var(--gold);
+      color: #fff;
+      padding: 18px 24px;
+      border-radius: 4px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      max-width: 200px;
+      box-shadow: 0 8px 24px rgba(196, 154, 60, 0.35);
+    }
+
+    .about-text p {
+      font-size: 1.02rem;
+      line-height: 1.85;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      background: var(--warm);
+      border-radius: 6px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .hi-icon {
+      font-size: 1.4rem;
+    }
+
+    .hi-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hi-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* ── TIMELINE ── */
+    #timeline {
+      background: var(--warm);
+    }
+
+    .timeline-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .timeline-wrap::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), var(--gold-lt), transparent);
+      transform: translateX(-50%);
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 1fr 60px 1fr;
+      gap: 0;
+      align-items: start;
+      margin-bottom: 48px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all .6s ease;
+    }
+
+    .tl-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tl-left {
+      text-align: right;
+      padding-right: 32px;
+    }
+
+    .tl-right {
+      text-align: left;
+      padding-left: 32px;
+    }
+
+    .tl-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid var(--white);
+      box-shadow: 0 0 0 3px var(--gold-lt);
+      margin: 6px auto 0;
+    }
+
+    .tl-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .tl-school {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .tl-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .tl-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── SUBJECTS ── */
+    #subjects {
+      background: var(--white);
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 48px;
+    }
+
+    .subject-card {
+      background: var(--cream);
+      border-radius: 8px;
+      padding: 36px 28px;
+      text-align: center;
+      border: 1px solid rgba(196, 154, 60, 0.18);
+      transition: transform .3s, box-shadow .3s;
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .subject-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .subject-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(122, 92, 56, 0.14);
+    }
+
+    .sc-icon {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+    }
+
+    .sc-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .sc-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .sc-years {
+      display: inline-block;
+      margin-top: 16px;
+      background: var(--green-lt);
+      color: var(--green);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+
+    /* ── AWARDS ── */
+    #awards {
+      background: var(--text);
+    }
+
+    #awards .section-title {
+      color: var(--cream);
+    }
+
+    #awards .section-label {
+      color: var(--gold-lt);
+    }
+
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .award-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(196, 154, 60, 0.25);
+      border-radius: 8px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: background .3s;
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    .award-card.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .award-card:hover {
+      background: rgba(196, 154, 60, 0.08);
+    }
+
+    .award-icon {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+    }
+
+    .award-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .award-year {
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .award-desc {
+      font-size: 0.82rem;
+      color: rgba(250, 247, 242, 0.55);
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    /* ── MEMORIES ── */
+    #memories {
+      background: var(--warm);
+    }
+
+    .memories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .memory-photo {
+      border-radius: 6px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      position: relative;
+      box-shadow: 0 8px 24px rgba(122, 92, 56, 0.14);
+    }
+
+    .memory-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .memory-photo:hover img {
+      transform: scale(1.07);
+    }
+
+    .memory-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(58, 46, 34, 0.7) 0%, transparent 60%);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .memory-photo:hover .memory-overlay {
+      opacity: 1;
+    }
+
+    .memory-caption {
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* ── TINY GALLERY & MARQUEE ── */
+    .marquee-container {
+      width: 100%;
+      padding: 40px 0;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+      animation: slideLeft 20s linear infinite;
+    }
+
+    .marquee-track:hover:not(:has(.zoomed)) {
+      animation-play-state: paused;
+    }
+
+    @keyframes slideLeft {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(calc(-50% - 8px));
+      }
+    }
+
+    .tiny-photo {
+      border-radius: 16px;
+      overflow: hidden;
+      width: 170px;
+      height: 170px;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(122, 92, 56, 0.12);
+      border: 3px solid var(--white);
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+      z-index: 1;
+    }
+
+    .tiny-photo.zoomed {
+      transform: scale(2.8);
+      box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.85);
+      z-index: 50;
+    }
+
+    .tiny-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+      pointer-events: none;
+    }
+
+    .tiny-photo:not(.zoomed):hover img {
+      transform: scale(1.12);
+    }
+
+    /* ── VIDEOS ── */
+    .video-grid-creative {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 48px;
+      flex-wrap: wrap;
+    }
+
+    .video-card {
+      width: 320px;
+      aspect-ratio: 16/9;
+      border-radius: 12px;
+      background: var(--cream);
+      padding: 8px;
+      box-shadow: 0 10px 30px rgba(122, 92, 56, 0.15);
+      position: relative;
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 1;
+    }
+
+    .video-card:nth-child(1) {
+      transform: perspective(1000px) rotateY(12deg) rotateX(5deg);
+    }
+
+    .video-card:nth-child(2) {
+      transform: perspective(1000px) translateY(-20px);
+    }
+
+    .video-card:nth-child(3) {
+      transform: perspective(1000px) rotateY(-12deg) rotateX(5deg);
+    }
+
+    .video-card:hover {
+      transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.05) translateY(-10px);
+      box-shadow: 0 20px 40px rgba(122, 92, 56, 0.25);
+      z-index: 2;
+    }
+
+    .video-card.zoomed {
+      transform: scale(2.2) translate(0, 0) !important;
+      box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.9);
+      z-index: 60;
+      cursor: default;
+    }
+
+    .video-wrapper {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      background: #000;
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .video-card.zoomed .video-wrapper video {
+      pointer-events: auto;
+      object-fit: contain;
+    }
+
+    .play-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(196, 154, 60, 0.9);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      padding-left: 5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .video-card:hover .play-icon {
+      transform: translate(-50%, -50%) scale(1.15);
+      background: var(--gold);
+    }
+
+    .video-card.zoomed .play-icon {
+      opacity: 0;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      width: 32px;
+      height: 32px;
+      background: var(--text);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 10;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+    }
+
+    .video-card.zoomed .close-btn {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .close-btn:hover {
+      background: var(--gold);
+    }
+
+    /* ── MESSAGES ── */
+    #messages {
+      background: var(--white);
+    }
+
+    .messages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 48px;
+    }
+
+    .msg-card {
+      background: var(--cream);
+      border-radius: 8px;
+      padding: 32px 28px;
+      border-top: 4px solid var(--gold);
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .msg-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .msg-quote-icon {
+      font-size: 2rem;
+      color: var(--gold-lt);
+      margin-bottom: 12px;
+    }
+
+    .msg-text {
+      font-style: italic;
+      font-size: 0.96rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .msg-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .msg-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--gold-lt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .msg-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .msg-role {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ── FINAL / FAREWELL ── */
+    #farewell {
+      background: url('https://images.unsplash.com/photo-1491841573634-28140fc7ced7?w=1400&q=80') center/cover no-repeat;
+      position: relative;
+      text-align: center;
+    }
+
+    #farewell::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(250, 247, 242, 0.88);
+    }
+
+    .farewell-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .farewell-inner .section-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+    }
+
+    .farewell-inner p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      line-height: 1.85;
+      max-width: 580px;
+      margin: 0 auto 40px;
+    }
+
+    .farewell-date {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .farewell-heart {
+      font-size: 2.5rem;
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.18);
+      }
+    }
+
+    .farewell-signature {
+      margin-top: 48px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--brown);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text);
+      padding: 32px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      color: rgba(250, 247, 242, 0.45);
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav {
+        padding: 16px 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      #about {
+        grid-template-columns: 1fr;
+      }
+
+      .about-img-wrap {
+        max-width: 400px;
+        margin: 0 auto;
+      }
+
+      section {
+        padding: 70px 24px;
+      }
+
+      .hero-content {
+        padding: 100px 24px 60px;
+        max-width: 100%;
+      }
+
+      .hero-photo {
+        position: relative;
+        width: 100%;
+        height: 60vh;
+        justify-content: center;
+      }
+
+      .hero-photo img {
+        height: 100%;
+      }
+
+      .hero-overlay {
+        width: 100%;
+        background: linear-gradient(to top,
+            var(--cream) 0%,
+            rgba(250, 247, 242, 0.3) 30%,
+            transparent 60%);
+      }
+
+      #hero {
+        flex-direction: column;
+      }
+
+      .timeline-wrap::before {
+        left: 24px;
+      }
+
+      .tl-item {
+        grid-template-columns: 24px 1fr;
+      }
+
+      .tl-left {
+        display: none;
+      }
+
+      .tl-right {
+        padding-left: 20px;
+      }
+
+      .tl-dot {
+        margin: 6px 0;
+      }
+
+      .awards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .subjects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .memories-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .messages-grid {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .subjects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .awards-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .memories-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══ NAV ═══ -->
+  <nav id="navbar">
+    <div class="nav-logo">Mr. Sugumar — A Teaching Legacy</div>
+    <ul class="nav-links">
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#timeline">JOURNEY</a></li>
+      <li><a href="#awards">ACHIEVEMENTS</a></li>
+      <li><a href="#memories">MEMORIES</a></li>
+      <li><a href="#messages">MESSAGES</a></li>
+      <li><a href="#farewell">FAREWELL</a></li>
+    </ul>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section id="hero">
+    <div class="hero-photo">
+      <img src="./images1/image01.jpeg" alt="Mr. Sugumar" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><span>🎓</span> RETIREMENT TRIBUTE</div>
+      <p class="hero-subtitle">38 YEARS OF SERVICE IN EDUCATION</p>
+      <h1 class="hero-title">Mr.<br /><em>Sugumar</em></h1>
+      <p class="hero-desc">
+        A life devoted to shaping young minds, leading schools, inspiring generations, and building futures through
+        discipline, dedication, and care.<br><br>
+        <em>“Education is not just teaching—it is transforming lives.”</em>
+      </p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">38</div>
+          <div class="stat-label">YEARS OF SERVICE</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">60</div>
+          <div class="stat-label">YEARS OF AGE</div>
+        </div>
+      </div>
+      <a href="#farewell" class="hero-date">📅 Retiring — May 25, 2026</a>
+      <p style="font-size: 0.95rem; color: var(--muted); margin-top: 24px; max-width: 460px; line-height: 1.6;">
+        Celebrating the remarkable journey of an educator, mentor, principal, and leader whose dedication has inspired
+        generations.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══ ABOUT ═══ -->
+  <section id="about">
+    <div class="about-img-wrap reveal">
+      <img src="./images1/image03.png" alt="Teacher in classroom" />
+      <div class="about-quote">"To teach is to touch a life forever."</div>
+    </div>
+    <div class="about-text">
+      <p class="section-label">Early Life & Roots</p>
+      <h2 class="section-title">A Journey Rooted<br />in Values</h2>
+      <div class="section-divider"></div>
+      <p>
+        Born in Bogawanthalawa, Nuwara Eliya, as the first child of Pitchai and Aandal, his journey began in a loving
+        family alongside three siblings, forming strong values of responsibility and care early on.
+      </p>
+      <p>
+        He completed his schooling from Grade 1 to 13 at Highlands College, showcasing early leadership qualities. These
+        experiences shaped his discipline, leadership, and passion for guiding others.
+      </p>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <span class="hi-icon">📍</span>
+          <div>
+            <div class="hi-label">Hometown</div>
+            <div class="hi-val">Bogawanthalawa</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <span class="hi-icon">🏫</span>
+          <div>
+            <div class="hi-label">Alma Mater</div>
+            <div class="hi-val">Highlands College</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <span class="hi-icon">🎖️</span>
+          <div>
+            <div class="hi-label">Leadership</div>
+            <div class="hi-val">Senior Prefect</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <span class="hi-icon">🏃</span>
+          <div>
+            <div class="hi-label">Athletics</div>
+            <div class="hi-val">Athletic & House Captain</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TIMELINE ═══ -->
+  <section id="timeline">
+    <div style="text-align:center; margin-bottom: 60px;" class="reveal">
+      <p class="section-label">Career Journey</p>
+      <h2 class="section-title">The Beginning of a Teaching Journey</h2>
+      <div class="section-divider" style="margin: 0 auto;"></div>
+    </div>
+    <div class="timeline-wrap">
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-year">1988</div>
+          <div class="tl-school">PSETP 2nd Batch</div>
+        </div>
+        <div>
+          <div class="tl-dot"></div>
+        </div>
+        <div class="tl-right">
+          <div class="tl-title">Professional Journey Begins</div>
+          <div class="tl-desc">Officially began his career in education on August 6, 1988, taking the first step towards
+            a lifelong commitment to shaping young minds.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-year">1990</div>
+          <div class="tl-school">Kotagala</div>
+        </div>
+        <div>
+          <div class="tl-dot"></div>
+        </div>
+        <div class="tl-right">
+          <div class="tl-title">Teaching Training College, Ythanside</div>
+          <div class="tl-desc">Completed his Primary Teaching Certification (1990–1992), and received his first
+            appointment at Mare L.D.T.V., Maskeliya.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-year">1992</div>
+          <div class="tl-school">Linstead T.V.</div>
+        </div>
+        <div>
+          <div class="tl-dot"></div>
+        </div>
+        <div class="tl-right">
+          <div class="tl-title">Teacher &amp; Vice Principal</div>
+          <div class="tl-desc">Served as a Teacher at Linstead T.V., Bogawanthalawa from 1992 to 1993, and progressed to
+            Vice Principal through sheer dedication (1993–2000).</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-year">2000</div>
+          <div class="tl-school">Linstead T.V.</div>
+        </div>
+        <div>
+          <div class="tl-dot"></div>
+        </div>
+        <div class="tl-right">
+          <div class="tl-title">Appointed Principal</div>
+          <div class="tl-desc">Led the school as Principal until 2006. Achieved a historic milestone in 2005 with the
+            first Grade 5 Scholarship pass.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-year">2006</div>
+          <div class="tl-school">Dickoya Primary T.V.</div>
+        </div>
+        <div>
+          <div class="tl-dot"></div>
+        </div>
+        <div class="tl-right">
+          <div class="tl-title">Leading Major Developments</div>
+          <div class="tl-desc">Transferred as Principal. Driven school infrastructure growth, Grade 5 scholarship
+            success, Zonal/Provincial victories, and held the first-ever Prize Giving Ceremony.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-year">2011</div>
+          <div class="tl-school">Highlands Central College</div>
+        </div>
+        <div>
+          <div class="tl-dot"></div>
+        </div>
+        <div class="tl-right">
+          <div class="tl-title">Deputy Principal</div>
+          <div class="tl-desc">Transferred to one of Nuwara Eliya's prestigious schools on Sept 10. Led remarkable
+            academic achievements, including a historic 61 Grade 5 Scholarship passes in 2024.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-year">2026</div>
+          <div class="tl-school">Retirement</div>
+        </div>
+        <div>
+          <div class="tl-dot" style="background:var(--green);box-shadow:0 0 0 3px var(--green-lt);"></div>
+        </div>
+        <div class="tl-right">
+          <div class="tl-title">A Glorious Retirement 🎉</div>
+          <div class="tl-desc">On May 25, 2026, he closes the chapter on a magnificent 38-year career — a legacy that
+            will live on in every student he ever taught.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ LEGACY ═══ -->
+  <section id="subjects">
+    <div style="text-align:center; margin-bottom:48px;" class="reveal">
+      <p class="section-label">HIS LEGACY</p>
+      <h2 class="section-title">A Legacy Beyond the Classroom</h2>
+      <div class="section-divider" style="margin:0 auto 24px;"></div>
+      <p style="font-size: 1.02rem; color: var(--muted); max-width: 700px; margin: 0 auto; line-height: 1.7;">
+        More than a Principal — a mentor, leader, and guiding force whose journey inspired generations of students,
+        teachers, and communities.
+      </p>
+    </div>
+    <div class="subjects-grid">
+      <div class="subject-card">
+        <div class="sc-icon">🌟</div>
+        <div class="sc-name">Leadership Through Dedication</div>
+        <div class="sc-desc">From teacher to Principal and Deputy Principal, he led schools with vision, discipline, and
+          commitment, always placing students first.</div>
+        <div class="sc-years">36 YEARS</div>
+      </div>
+      <div class="subject-card">
+        <div class="sc-icon">🚶</div>
+        <div class="sc-name">Commitment Beyond Distance</div>
+        <div class="sc-desc">Every day, he travelled long distances from Bogawanthalawa and later from Hatton, proving
+          that dedication has no limits when serving education.</div>
+        <div class="sc-years">DEDICATION</div>
+      </div>
+      <div class="subject-card">
+        <div class="sc-icon">🏫</div>
+        <div class="sc-name">Transforming Schools</div>
+        <div class="sc-desc">Led schools through growth and progress with infrastructure development, school identity
+          changes, and educational improvements.</div>
+        <div class="sc-years">SCHOOL GROWTH</div>
+      </div>
+      <div class="subject-card">
+        <div class="sc-icon">🏆</div>
+        <div class="sc-name">Creating History</div>
+        <div class="sc-desc">Created milestone achievements including first Grade 5 Scholarship successes and historic
+          academic records.</div>
+        <div class="sc-years">ACHIEVEMENTS</div>
+      </div>
+      <div class="subject-card">
+        <div class="sc-icon">🎭</div>
+        <div class="sc-name">Beyond Academics</div>
+        <div class="sc-desc">Encouraged students to shine in Tamil Day, English Day, sports, and inter-school
+          competitions.</div>
+        <div class="sc-years">EXCELLENCE</div>
+      </div>
+      <div class="subject-card">
+        <div class="sc-icon">❤️</div>
+        <div class="sc-name">Inspiring Generations</div>
+        <div class="sc-desc">His greatest achievement is the countless students, teachers, and lives he positively
+          influenced.</div>
+        <div class="sc-years">LEGACY</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ AWARDS ═══ -->
+  <section id="awards">
+    <div style="text-align:center; margin-bottom:8px;" class="reveal">
+      <p class="section-label">Recognition &amp; Honours</p>
+      <h2 class="section-title">Awards &amp; Achievements</h2>
+      <div class="section-divider" style="margin:0 auto;"></div>
+    </div>
+    <div class="awards-grid">
+      <div class="award-card">
+        <div class="award-icon">🏆</div>
+        <div class="award-title">State Best Teacher Award</div>
+        <div class="award-year">2004</div>
+        <div class="award-desc">Awarded by the State Education Board for outstanding contribution to secondary
+          education.</div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon">⭐</div>
+        <div class="award-title">Excellence in Education</div>
+        <div class="award-year">2011</div>
+        <div class="award-desc">Recognized by the District Education Ministry for curriculum innovation.</div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon">📜</div>
+        <div class="award-title">Principal's Commendation</div>
+        <div class="award-year">2015 &amp; 2019</div>
+        <div class="award-desc">Received twice for maintaining the highest student pass rates in Mathematics.</div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon">🌟</div>
+        <div class="award-title">Most Beloved Teacher</div>
+        <div class="award-year">2024</div>
+        <div class="award-desc">Voted by students across five consecutive years — the highest honour a teacher can
+          receive.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ MEMORIES ═══ -->
+  <section id="memories">
+    <!-- School Memories -->
+    <div style="text-align:center; margin-bottom:48px;" class="reveal">
+      <p class="section-label">Photo Gallery</p>
+      <h2 class="section-title">School Memories</h2>
+      <div class="section-divider" style="margin:0 auto;"></div>
+    </div>
+    <div class="marquee-container">
+      <div class="marquee-track">
+        <!-- Original 11 photos -->
+        <div class="tiny-photo"><img src="./images1/img15.jpeg" alt="School Memory 1" /></div>
+        <div class="tiny-photo"><img src="./images1/img8.jpeg" alt="School Memory 2" /></div>
+        <div class="tiny-photo"><img src="./images1/img13.jpeg" alt="School Memory 3" /></div>
+        <div class="tiny-photo"><img src="./images1/img2.jpg" alt="School Memory 4" /></div>
+        <div class="tiny-photo"><img src="./images1/img4.jpeg" alt="School Memory 5" /></div>
+        <div class="tiny-photo"><img src="./images1/img3.jpeg" alt="School Memory 6" /></div>
+        <div class="tiny-photo"><img src="./images1/img6.jpeg" alt="School Memory 7" /></div>
+        <div class="tiny-photo"><img src="./images1/img7.jpeg" alt="School Memory 8" /></div>
+        <div class="tiny-photo"><img src="./images1/img9.jpeg" alt="School Memory 9" /></div>
+        <div class="tiny-photo"><img src="./images1/img10.jpeg" alt="School Memory 10" /></div>
+        <div class="tiny-photo"><img src="./images1/img11.jpeg" alt="School Memory 11" /></div>
+        <!-- Duplicated photos for seamless loop -->
+        <div class="tiny-photo"><img src="./images1/img15.jpeg" alt="School Memory 1" /></div>
+        <div class="tiny-photo"><img src="./images1/img8.jpeg" alt="School Memory 2" /></div>
+        <div class="tiny-photo"><img src="./images1/img13.jpeg" alt="School Memory 3" /></div>
+        <div class="tiny-photo"><img src="./images1/img2.jpg" alt="School Memory 4" /></div>
+        <div class="tiny-photo"><img src="./images1/img4.jpeg" alt="School Memory 5" /></div>
+        <div class="tiny-photo"><img src="./images1/img3.jpeg" alt="School Memory 6" /></div>
+        <div class="tiny-photo"><img src="./images1/img6.jpeg" alt="School Memory 7" /></div>
+        <div class="tiny-photo"><img src="./images1/img7.jpeg" alt="School Memory 8" /></div>
+        <div class="tiny-photo"><img src="./images1/img9.jpeg" alt="School Memory 9" /></div>
+        <div class="tiny-photo"><img src="./images1/img10.jpeg" alt="School Memory 10" /></div>
+        <div class="tiny-photo"><img src="./images1/img11.jpeg" alt="School Memory 11" /></div>
+      </div>
+    </div>
+
+    <!-- Family Memories -->
+    <div style="text-align:center; margin-top: 80px; margin-bottom:48px;" class="reveal">
+      <p class="section-label">Photo Album</p>
+      <h2 class="section-title">Family Memories</h2>
+      <div class="section-divider" style="margin:0 auto;"></div>
+    </div>
+    <div class="marquee-container">
+      <div class="marquee-track">
+        <!-- Original 7 photos -->
+        <div class="tiny-photo"><img src="./images1/fimg1.jpeg" alt="Family Memory 1" /></div>
+        <div class="tiny-photo"><img src="./images1/fimg2.jpeg" alt="Family Memory 2" /></div>
+        <div class="tiny-photo"><img src="./images1/fimg3.JPG" alt="Family Memory 3" /></div>
+        <div class="tiny-photo"><img src="./images1/fimg4.JPG" alt="Family Memory 4" /></div>
+        <div class="tiny-photo"><img src="./images1/fimg5.jpeg" alt="Family Memory 5" /></div>
+        <div class="tiny-photo"><img src="./images1/fimg6.jpeg" alt="Family Memory 6" /></div>
+        <div class="tiny-photo"><img src="./images1/fimg7.jpeg" alt="Family Memory 7" /></div>
+        <!-- Duplicated photos for seamless loop -->
+        <div class="tiny-photo"><img src="./images1/fimg1.jpeg" alt="Family Memory 1" /></div>
+        <div class="tiny-photo"><img src="./images1/fimg2.jpeg" alt="Family Memory 2" /></div>
+        <div class="tiny-photo"><img src="./images1/fimg3.JPG" alt="Family Memory 3" /></div>
+        <div class="tiny-photo"><img src="./images1/fimg4.JPG" alt="Family Memory 4" /></div>
+        <div class="tiny-photo"><img src="./images1/fimg5.jpeg" alt="Family Memory 5" /></div>
+        <div class="tiny-photo"><img src="./images1/fimg6.jpeg" alt="Family Memory 6" /></div>
+        <div class="tiny-photo"><img src="./images1/fimg7.jpeg" alt="Family Memory 7" /></div>
+      </div>
+    </div>
+
+    <!-- Teachers' Funny Video -->
+    <div style="text-align:center; margin-top: 80px; margin-bottom:48px;" class="reveal">
+      <p class="section-label">Special Moments</p>
+      <h2 class="section-title">Teachers’ Funny Video for Dad</h2>
+      <div class="section-divider" style="margin:0 auto;"></div>
+    </div>
+    <div class="video-grid-creative">
+      <div class="video-card reveal">
+        <div class="close-btn">×</div>
+        <div class="video-wrapper">
+          <video poster="./images1/video1.mp4">
+            <source src="./images1/video1.mp4" type="video/mp4">
+          </video>
+          <div class="play-icon">▶</div>
+        </div>
+      </div>
+      <div class="video-card reveal">
+        <div class="close-btn">×</div>
+        <div class="video-wrapper">
+          <video poster="./images1/video2.mp4">
+            <source src="./images1/video2.mp4" type="video/mp4">
+          </video>
+          <div class="play-icon">▶</div>
+        </div>
+      </div>
+      <div class="video-card reveal">
+        <div class="close-btn">×</div>
+        <div class="video-wrapper">
+          <video poster="./images1/vide03.mp4">
+            <source src="./images1/vide03.mp4" type="video/mp4">
+          </video>
+          <div class="play-icon">▶</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ MESSAGES ═══ -->
+  <section id="messages">
+    <div style="text-align:center; margin-bottom:8px;" class="reveal">
+      <p class="section-label">Voices of Gratitude</p>
+      <h2 class="section-title">What His Students Say</h2>
+      <div class="section-divider" style="margin:0 auto 0;"></div>
+    </div>
+    <div class="messages-grid">
+      <div class="msg-card">
+        <div class="msg-quote-icon">"</div>
+        <p class="msg-text">Sir's mathematics class was the reason I became an engineer. He didn't just teach formulas —
+          he taught us how to think. I owe my career to him.</p>
+        <div class="msg-author">
+          <div class="msg-avatar">👨</div>
+          <div>
+            <div class="msg-name">Rajan Perera</div>
+            <div class="msg-role">Civil Engineer — Student of 1998</div>
+          </div>
+        </div>
+      </div>
+      <div class="msg-card">
+        <div class="msg-quote-icon">"</div>
+        <p class="msg-text">He was the strictest and the kindest teacher I ever had. He once stayed back two hours after
+          school just to help me pass my O/L exam. I never forgot that.</p>
+        <div class="msg-author">
+          <div class="msg-avatar">👩</div>
+          <div>
+            <div class="msg-name">Nithya Selvam</div>
+            <div class="msg-role">Doctor — Student of 2005</div>
+          </div>
+        </div>
+      </div>
+      <div class="msg-card">
+        <div class="msg-quote-icon">"</div>
+        <p class="msg-text">In 38 years, Sugumar Sir has shaped this school's identity. The hallways will feel quieter
+          without him, but his legacy will echo in every classroom forever.</p>
+        <div class="msg-author">
+          <div class="msg-avatar">🧑</div>
+          <div>
+            <div class="msg-name">Mrs. Kamala Weerasinghe</div>
+            <div class="msg-role">Principal, National High School</div>
+          </div>
+        </div>
+      </div>
+      <div class="msg-card">
+        <div class="msg-quote-icon">"</div>
+        <p class="msg-text">Physics used to terrify me. Ten minutes into Sir's class, I was laughing and understanding
+          everything. That was his magic — he made the difficult feel natural.</p>
+        <div class="msg-author">
+          <div class="msg-avatar">👦</div>
+          <div>
+            <div class="msg-name">Arun Krishnamurthy</div>
+            <div class="msg-role">Software Engineer — Student of 2012</div>
+          </div>
+        </div>
+      </div>
+      <div class="msg-card">
+        <div class="msg-quote-icon">"</div>
+        <p class="msg-text">Working alongside Sugumar Sir for 15 years has been the greatest privilege of my teaching
+          career. His dedication and humanity set the standard for all of us.</p>
+        <div class="msg-author">
+          <div class="msg-avatar">👩</div>
+          <div>
+            <div class="msg-name">Ms. Priya Balakrishnan</div>
+            <div class="msg-role">Colleague — Science Department</div>
+          </div>
+        </div>
+      </div>
+      <div class="msg-card">
+        <div class="msg-quote-icon">"</div>
+        <p class="msg-text">Dad, you showed me what it means to give your whole heart to something. Watching you teach
+          all these years made me the proudest child in the world. We love you so much.</p>
+        <div class="msg-author">
+          <div class="msg-avatar">❤️</div>
+          <div>
+            <div class="msg-name">Your Child</div>
+            <div class="msg-role">Always your biggest fan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FAREWELL ═══ -->
+  <section id="farewell">
+    <div class="farewell-inner reveal">
+      <p class="section-label" style="color:var(--gold);">The Next Chapter Begins</p>
+      <h2 class="section-title">Happy Retirement,<br />Dear Father</h2>
+      <div class="section-divider" style="margin:0 auto 32px;"></div>
+      <p>
+        38 years. Thousands of students. Countless lessons. One extraordinary teacher.
+        Today we celebrate not the end of a career, but the beginning of a well-deserved
+        rest — full of mornings without alarms, afternoons in the garden, and evenings
+        surrounded by the family who loves you deeply.
+      </p>
+      <div class="farewell-date">May 25, 2026</div>
+      <p style="font-size:0.9rem; margin-bottom:32px;">The day the classroom rests, and a legend retires.</p>
+      <div class="farewell-heart">❤️</div>
+      <div class="farewell-signature">
+        With all our love — Your Family
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <p>© 2026 — A tribute made with <span>♥</span> for Mr. Sugumar</p>
+    <p>38 Years · Thousands of Students · One Incredible Legacy</p>
+  </footer>
+
+  <!-- ═══ JS ═══ -->
+  <script>
+    // Navbar scroll shadow
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(
+      '.reveal, .tl-item, .subject-card, .award-card, .msg-card'
+    ).forEach(el => observer.observe(el));
+
+    // Stagger subject cards
+    document.querySelectorAll('.subject-card').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 0.08}s`;
+    });
+
+    // Stagger award cards
+    document.querySelectorAll('.award-card').forEach((el, i) => {
+      el.style.transition = `all .6s ease ${i * 0.1}s`;
+    });
+
+    // Stagger msg cards
+    document.querySelectorAll('.msg-card').forEach((el, i) => {
+      el.style.transition = `all .6s ease ${i * 0.1}s`;
+    });
+
+    // Photo zoom toggle
+    document.querySelectorAll('.tiny-photo').forEach(photo => {
+      photo.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isZoomed = photo.classList.contains('zoomed');
+        document.querySelectorAll('.tiny-photo').forEach(p => p.classList.remove('zoomed'));
+        if (!isZoomed) {
+          photo.classList.add('zoomed');
+        }
+      });
+    });
+
+    // Video zoom & play logic
+    document.querySelectorAll('.video-card').forEach(card => {
+      const vid = card.querySelector('video');
+      const closeBtn = card.querySelector('.close-btn');
+
+      card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isZoomed = card.classList.contains('zoomed');
+
+        // close all other galleries/videos
+        document.querySelectorAll('.tiny-photo').forEach(p => p.classList.remove('zoomed'));
+        document.querySelectorAll('.video-card').forEach(c => {
+          if (c !== card) {
+            c.classList.remove('zoomed');
+            const v = c.querySelector('video');
+            v.pause();
+            v.removeAttribute('controls');
+          }
+        });
+
+        if (!isZoomed) {
+          card.classList.add('zoomed');
+          vid.setAttribute('controls', 'true');
+          vid.play().catch(err => console.log("Autoplay blocked: ", err));
+        }
+      });
+
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        card.classList.remove('zoomed');
+        vid.pause();
+        vid.removeAttribute('controls');
+      });
+    });
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.tiny-photo').forEach(p => p.classList.remove('zoomed'));
+      document.querySelectorAll('.video-card').forEach(c => {
+        c.classList.remove('zoomed');
+        const v = c.querySelector('video');
+        v.pause();
+        v.removeAttribute('controls');
+      });
+    });
+  </script>
+</body>
+
+</html>
