@@ -270,10 +270,16 @@
 
     .about-img-wrap {
       position: relative;
+      width: fit-content;
+      margin: 0 auto;
     }
 
     .about-img-wrap img {
-      width: 100%;
+      display: block;
+      max-height: 480px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
       border-radius: 12px;
       border: 2px solid rgba(196, 154, 60, 0.7);
       box-shadow: 0 0 30px rgba(196, 154, 60, 0.4), 0 20px 60px rgba(122, 92, 56, 0.18);
@@ -434,6 +440,197 @@
       font-size: 0.92rem;
       color: var(--muted);
       line-height: 1.7;
+    }
+
+    /* ── TIMELINE PHOTOS CONNECTORS ── */
+    .tl-school-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 6px;
+      width: 100%;
+    }
+
+    .dot-connector {
+      flex-grow: 1;
+      height: 20px;
+      min-width: 40px;
+      opacity: 0.75;
+      display: block;
+    }
+
+    .timeline-thumb {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid var(--gold);
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(122, 92, 56, 0.18);
+      background: var(--white);
+      z-index: 2;
+    }
+
+    .timeline-thumb:hover {
+      transform: scale(1.2) rotate(4deg);
+      box-shadow: 0 6px 18px rgba(196, 154, 60, 0.4);
+      z-index: 5;
+    }
+
+    .timeline-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-arrow {
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-right: -4px;
+      margin-left: 2px;
+      opacity: 0.8;
+      user-select: none;
+      display: inline-block;
+      transform: translateY(-1px);
+      transition: transform 0.3s;
+    }
+
+    .timeline-thumb:hover + .thumb-arrow {
+      transform: translateX(-4px) scale(1.1);
+    }
+
+    .thumb-arrow-right {
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-left: -4px;
+      margin-right: 2px;
+      opacity: 0.8;
+      user-select: none;
+      display: inline-block;
+      transform: translateY(-1px);
+      transition: transform 0.3s;
+    }
+
+    .tl-school-wrapper:has(.timeline-thumb:hover) .thumb-arrow-right {
+      transform: translateX(4px) scale(1.1);
+    }
+
+    .thumb-arrow-mobile {
+      color: var(--gold);
+      font-size: 0.8rem;
+      margin-left: -4px;
+      margin-right: 2px;
+      opacity: 0.8;
+      user-select: none;
+      display: inline-block;
+    }
+
+    .tl-school-mobile {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      width: 100%;
+    }
+
+    .tl-year-mobile {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .tl-school-mobile-name {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+
+    .dot-connector-mobile {
+      flex-grow: 1;
+      height: 15px;
+      min-width: 15px;
+      opacity: 0.6;
+      display: block;
+    }
+
+    /* ── TIMELINE POPUP MODAL ── */
+    .t-modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(58, 46, 34, 0.95);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .t-modal.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .t-modal-content {
+      position: relative;
+      max-width: 85%;
+      max-height: 85%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: scale(0.9);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+    }
+
+    .t-modal.show .t-modal-content {
+      transform: scale(1);
+    }
+
+    .t-modal-content img {
+      max-width: 100%;
+      max-height: 75vh;
+      border-radius: 12px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      object-fit: contain;
+    }
+
+    #t-modal-caption {
+      margin-top: 16px;
+      color: var(--cream);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .t-modal-close {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      color: var(--cream);
+      font-size: 2.8rem;
+      font-weight: 300;
+      cursor: pointer;
+      transition: color 0.25s, transform 0.25s;
+    }
+
+    .t-modal-close:hover {
+      color: var(--gold);
+      transform: scale(1.1) rotate(90deg);
     }
 
     /* ── SUBJECTS ── */
@@ -1031,6 +1228,10 @@
         display: none;
       }
 
+      .tl-school-mobile {
+        display: flex;
+      }
+
       .tl-right {
         padding-left: 20px;
       }
@@ -1224,12 +1425,32 @@
       <div class="tl-item">
         <div class="tl-left">
           <div class="tl-year">1992</div>
-          <div class="tl-school">Linstead T.V.</div>
+          <div class="tl-school-wrapper">
+            <div class="timeline-thumb" onclick="openTimelinePopup('./images1/Nimg2.jpeg', 'Linstead T.M.V. 1992')">
+              <img src="./images1/Nimg2.jpeg" alt="Linstead T.M.V." />
+            </div>
+            <span class="thumb-arrow">◀</span>
+            <svg class="dot-connector" viewBox="0 0 120 20" preserveAspectRatio="none">
+              <path d="M 0,5 Q 60,28 120,5" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="4,4" />
+            </svg>
+            <span class="tl-school">Linstead T.M.V.</span>
+          </div>
         </div>
         <div>
           <div class="tl-dot"></div>
         </div>
         <div class="tl-right">
+          <div class="tl-school-mobile">
+            <span class="tl-year-mobile">1992</span>
+            <span class="tl-school-mobile-name">Linstead T.M.V.</span>
+            <svg class="dot-connector-mobile" viewBox="0 0 120 20" preserveAspectRatio="none">
+              <path d="M 0,5 Q 60,28 120,5" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="4,4" />
+            </svg>
+            <span class="thumb-arrow-mobile">▶</span>
+            <div class="timeline-thumb" onclick="openTimelinePopup('./images1/Nimg2.jpeg', 'Linstead T.M.V. 1992')">
+              <img src="./images1/Nimg2.jpeg" alt="Linstead T.M.V." />
+            </div>
+          </div>
           <div class="tl-title">Teacher &amp; Vice Principal</div>
           <div class="tl-desc">Served as a Teacher at Linstead T.V., Bogawanthalawa from 1992 to 1993, and progressed to
             Vice Principal through sheer dedication (1993–2000).</div>
@@ -1239,12 +1460,33 @@
       <div class="tl-item">
         <div class="tl-left">
           <div class="tl-year">2000</div>
-          <div class="tl-school">Linstead T.V.</div>
+          <div class="tl-school-wrapper">
+            <div style="flex-basis: 33%; flex-shrink: 0;"></div>
+            <div class="timeline-thumb" onclick="openTimelinePopup('./images1/Nimg3.jpeg', 'Linstead T.M.V. 2000')">
+              <img src="./images1/Nimg3.jpeg" alt="Linstead T.M.V." />
+            </div>
+            <span class="thumb-arrow">◀</span>
+            <svg class="dot-connector" viewBox="0 0 120 20" preserveAspectRatio="none">
+              <path d="M 0,5 Q 60,28 120,5" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="4,4" />
+            </svg>
+            <span class="tl-school">Linstead T.M.V.</span>
+          </div>
         </div>
         <div>
           <div class="tl-dot"></div>
         </div>
         <div class="tl-right">
+          <div class="tl-school-mobile">
+            <span class="tl-year-mobile">2000</span>
+            <span class="tl-school-mobile-name">Linstead T.M.V.</span>
+            <svg class="dot-connector-mobile" viewBox="0 0 120 20" preserveAspectRatio="none">
+              <path d="M 0,5 Q 60,28 120,5" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="4,4" />
+            </svg>
+            <span class="thumb-arrow-mobile">▶</span>
+            <div class="timeline-thumb" onclick="openTimelinePopup('./images1/Nimg3.jpeg', 'Linstead T.M.V. 2000')">
+              <img src="./images1/Nimg3.jpeg" alt="Linstead T.M.V." />
+            </div>
+          </div>
           <div class="tl-title">Appointed Principal</div>
           <div class="tl-desc">Led the school as Principal until 2006. Achieved a historic milestone in 2005 with the
             first Grade 5 Scholarship pass.</div>
@@ -1254,12 +1496,33 @@
       <div class="tl-item">
         <div class="tl-left">
           <div class="tl-year">2006</div>
-          <div class="tl-school">Dickoya Primary T.V.</div>
+          <div class="tl-school-wrapper">
+            <div style="flex-basis: 60%; flex-shrink: 0;"></div>
+            <div class="timeline-thumb" onclick="openTimelinePopup('./images1/Nimg1.jpeg', 'Dickoya Primary T.V. 2006')">
+              <img src="./images1/Nimg1.jpeg" alt="Dickoya Primary T.V." />
+            </div>
+            <span class="thumb-arrow">◀</span>
+            <svg class="dot-connector" viewBox="0 0 120 20" preserveAspectRatio="none">
+              <path d="M 0,5 Q 60,28 120,5" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="4,4" />
+            </svg>
+            <span class="tl-school">Dickoya Primary T.V.</span>
+          </div>
         </div>
         <div>
           <div class="tl-dot"></div>
         </div>
         <div class="tl-right">
+          <div class="tl-school-mobile">
+            <span class="tl-year-mobile">2006</span>
+            <span class="tl-school-mobile-name">Dickoya Primary T.V.</span>
+            <svg class="dot-connector-mobile" viewBox="0 0 120 20" preserveAspectRatio="none">
+              <path d="M 0,5 Q 60,28 120,5" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="4,4" />
+            </svg>
+            <span class="thumb-arrow-mobile">▶</span>
+            <div class="timeline-thumb" onclick="openTimelinePopup('./images1/Nimg1.jpeg', 'Dickoya Primary T.V. 2006')">
+              <img src="./images1/Nimg1.jpeg" alt="Dickoya Primary T.V." />
+            </div>
+          </div>
           <div class="tl-title">Leading Major Developments</div>
           <div class="tl-desc">Transferred as Principal. Driven school infrastructure growth, Grade 5 scholarship
             success, Zonal/Provincial victories, and held the first-ever Prize Giving Ceremony.</div>
@@ -1269,12 +1532,32 @@
       <div class="tl-item">
         <div class="tl-left">
           <div class="tl-year">2011</div>
-          <div class="tl-school">Highlands Central College</div>
+          <div class="tl-school-wrapper">
+            <div class="timeline-thumb" onclick="openTimelinePopup('./images1/Nimg4.png', 'Highlands Central College 2011')">
+              <img src="./images1/Nimg4.png" alt="Highlands Central College" />
+            </div>
+            <span class="thumb-arrow">◀</span>
+            <svg class="dot-connector" viewBox="0 0 120 20" preserveAspectRatio="none">
+              <path d="M 0,5 Q 60,28 120,5" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="4,4" />
+            </svg>
+            <span class="tl-school">Highlands Central College</span>
+          </div>
         </div>
         <div>
           <div class="tl-dot"></div>
         </div>
         <div class="tl-right">
+          <div class="tl-school-mobile">
+            <span class="tl-year-mobile">2011</span>
+            <span class="tl-school-mobile-name">Highlands Central College</span>
+            <svg class="dot-connector-mobile" viewBox="0 0 120 20" preserveAspectRatio="none">
+              <path d="M 0,5 Q 60,28 120,5" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="4,4" />
+            </svg>
+            <span class="thumb-arrow-mobile">▶</span>
+            <div class="timeline-thumb" onclick="openTimelinePopup('./images1/Nimg4.png', 'Highlands Central College 2011')">
+              <img src="./images1/Nimg4.png" alt="Highlands Central College" />
+            </div>
+          </div>
           <div class="tl-title">Deputy Principal</div>
           <div class="tl-desc">Transferred to one of Nuwara Eliya's prestigious schools on Sept 10. Led remarkable
             academic achievements, including a historic 61 Grade 5 Scholarship passes in 2024.</div>
@@ -1598,6 +1881,15 @@
     </div>
   </section>
 
+  <!-- ═══ TIMELINE MODAL POPUP ═══ -->
+  <div id="timelineModal" class="t-modal" onclick="closeTimelineModal()">
+    <span class="t-modal-close" onclick="closeTimelineModal()">&times;</span>
+    <div class="t-modal-content" onclick="event.stopPropagation()">
+      <img id="t-modal-img" src="" alt="Timeline school photo" />
+      <div id="t-modal-caption"></div>
+    </div>
+  </div>
+
   <!-- ═══ FOOTER ═══ -->
   <footer>
     <p>© 2026 — A tribute made with <span>♥</span> for Mr. Sugumar</p>
@@ -1695,6 +1987,32 @@
         v.pause();
         v.removeAttribute('controls');
       });
+    });
+
+    // Timeline Modal Popup functions
+    function openTimelinePopup(imgSrc, captionText) {
+      const modal = document.getElementById('timelineModal');
+      const modalImg = document.getElementById('t-modal-img');
+      const modalCap = document.getElementById('t-modal-caption');
+      
+      modalImg.src = imgSrc;
+      modalCap.innerText = captionText;
+      
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden'; // stop background scrolling
+    }
+
+    function closeTimelineModal() {
+      const modal = document.getElementById('timelineModal');
+      modal.classList.remove('show');
+      document.body.style.overflow = ''; // restore scrolling
+    }
+
+    // Also close timeline modal on Esc key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeTimelineModal();
+      }
     });
   </script>
 </body>
